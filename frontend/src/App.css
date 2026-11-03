@@ -1,0 +1,536 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap");
+
+:root {
+  font-family: "Pixelify Sans", monospace;
+  color: #f3e5f5;
+  background: #100d19;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #100d19;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.terminal {
+  width: min(1024px, 100%);
+  height: 600px;
+  margin: 0 auto;
+  padding: 12px;
+  background: #21192f;
+  border: 4px solid #40304e;
+  box-shadow:
+    inset 0 0 0 3px #100d19,
+    0 0 30px #0008;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+/* HEADER */
+
+.terminal-header {
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #100c1b;
+  border: 2px solid #514064;
+  padding: 8px 14px;
+}
+
+.branding {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  font-size: 32px;
+  color: #00e5f0;
+}
+
+.branding h1 {
+  margin: 0;
+  font-size: 23px;
+  color: #00e5f0;
+  letter-spacing: 1px;
+}
+
+.branding p {
+  margin: 0;
+  font-size: 11px;
+  color: #a995bc;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #a6f0b4;
+}
+
+.status-light {
+  width: 9px;
+  height: 9px;
+  background: #83e6a4;
+  box-shadow: 0 0 8px #83e6a4;
+}
+
+/* MAIN LAYOUT */
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 10px;
+}
+
+.terminal {
+  /* Keep your other properties */
+  background: #1b1735;
+  border: 4px solid #403c75;
+}
+
+.window {
+  background: #0b0918;
+  border: 3px solid #4c4c91;
+  box-shadow: inset 0 0 0 2px #171020;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.window-title {
+  height: 29px;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #302654;
+  border-bottom: 2px solid #6554a3;
+  color: #ffafd4;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.window-decoration {
+  color: #a77ca9;
+}
+
+.main-window {
+  display: flex;
+  flex-direction: column;
+}
+
+.view-tabs {
+  display: flex;
+  background: #191222;
+  padding: 7px 8px 0;
+  gap: 5px;
+}
+
+.view-tabs button {
+  padding: 5px 14px;
+  background: #241a31;
+  border: 2px solid #554166;
+  color: #a88cb7;
+  font-size: 13px;
+}
+
+.view-tabs button.active {
+  background: #70264e;
+  color: #ffd5e8;
+  border-color: #ff0066;
+}
+
+.main-visualization {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #080712;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  display: grid;
+  grid-template-rows: 175px minmax(0, 1fr) 85px;
+  gap: 8px;
+  min-height: 0;
+}
+
+.telemetry-content {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.data-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px dashed #48344f;
+  padding-bottom: 3px;
+  gap: 8px;
+}
+
+.data-row span {
+  font-size: 12px;
+  color: #b88ba9;
+}
+
+.data-row strong {
+  font-family: "VT323", monospace;
+  font-size: 23px;
+  font-weight: normal;
+  color: #70e9f4;
+}
+
+/* SATELLITE PANEL */
+
+.satellite-content {
+  padding: 5px 12px;
+}
+
+.satellite-count {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.satellite-count strong {
+  font-family: "VT323", monospace;
+  font-size: 35px;
+  color: #a6f0b4;
+  font-weight: normal;
+}
+
+.satellite-count span {
+  color: #ae92bc;
+  font-size: 12px;
+}
+
+.signal-bars {
+  display: flex;
+  gap: 9px;
+  height: 65px;
+  margin-top: 2px;
+}
+
+.signal-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.signal-value {
+  font-size: 11px;
+  line-height: 12px;
+  color: #a6f0b4;
+}
+
+.signal-track {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: #251b31;
+  border: 1px solid #594467;
+  display: flex;
+  align-items: flex-end;
+}
+
+.signal-id {
+  font-size: 10px;
+  line-height: 11px;
+  color: #a995bc;
+}
+
+
+.signal-fill {
+  width: 100%;
+  background: #8debb2;
+}
+
+.sim-note {
+  margin: 5px 0 0;
+  font-size: 10px;
+  color: #876c97;
+}
+
+/* SYSTEM PANEL */
+
+.system-content {
+  padding: 3px 12px;
+}
+
+.system-content p {
+  margin: 2px 0;
+  font-size: 11px;
+  line-height: 13px;
+  color: #baa5c7;
+}
+
+.online-indicator {
+  color: #a6f0b4;
+}
+
+/* FOOTER */
+
+.terminal-footer {
+  flex-shrink: 0;
+  height: 48px;
+  background: #100c1b;
+  border: 2px solid #514064;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  gap: 8px;
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #a995bc;
+  font-size: 11px;
+}
+
+.footer-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.footer-controls button {
+  background: #302654;
+  border: 2px solid #c94b91;
+  color: #ffd0e8;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.footer-controls button:hover,
+.view-tabs button:hover {
+  background: #754366;
+}
+
+/* EMBEDDED 3D GLOBE */
+
+.globe-panel {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: #080712;
+  display: flex;
+  flex-direction: column;
+}
+
+.globe-header {
+  display: none;
+}
+
+.globe-canvas {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  width: 100%;
+}
+
+.globe-hint {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 5px;
+  font-size: 11px;
+  text-align: center;
+  color: #a995bc;
+  background: #171020;
+}
+
+/* EMBEDDED SKY PLOT */
+
+.satellite-panel {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  background: #080712;
+  overflow: hidden;
+}
+
+.skyplot-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+}
+
+.skyplot-area {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skyplot {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  aspect-ratio: 1;
+}
+
+
+.satellite-info {
+  min-width: 0;
+  align-self: center;
+  background: #171020;
+  border: 2px solid #665078;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.satellite-info-title {
+  background: #392544;
+  border-bottom: 2px solid #6b456f;
+  padding: 8px 10px;
+  color: #ffafd4;
+  font-size: 14px;
+}
+
+.satellite-info-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sat-info-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.sat-info-row span {
+  color: #b88ba9;
+  font-size: 11px;
+}
+
+.sat-info-row strong {
+  color: #70e9f4;
+  font-family: "VT323", monospace;
+  font-size: 22px;
+  font-weight: normal;
+  line-height: 1;
+}
+
+.sat-info-row strong.tracked {
+  color: #a6f0b4;
+}
+
+.sat-info-row strong.not-tracked {
+  color: #ff8da9;
+}
+
+.satellite-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 2px solid #514064;
+  color: #d9b8d9;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.satellite-navigation button {
+  appearance: none;
+  background: #241a31;
+  color: #ffafd4;
+  border: 2px solid #a26796;
+  border-radius: 0;
+  padding: 4px 12px;
+  font-family: "Pixelify Sans", monospace;
+  font-size: 15px;
+  line-height: 1;
+  min-width: 38px;
+}
+
+.satellite-navigation button:hover {
+  background: #633451;
+  color: #ffffff;
+}
+
+
+/* SMALLER BROWSER WINDOWS */
+
+@media (max-width: 700px) {
+  .terminal {
+    min-width: 700px;
+  }
+
+  body {
+    overflow-x: auto;
+  }
+}
+
+
+.globe-canvas {
+  position: relative;
+}
+
+.globe-satellite-popup {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 30px 10px 12px;
+  background: #21192fee;
+  border: 2px solid #a26796;
+  color: #ffafd4;
+  font-family: "Pixelify Sans", monospace;
+  font-size: 13px;
+  pointer-events: auto;
+}
+
+.globe-satellite-popup span {
+  color: #a6f0b4;
+  font-size: 11px;
+}
+
+.globe-satellite-popup button {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  padding: 0 4px;
+  background: transparent;
+  border: none;
+  color: #ffafd4;
+  font-size: 17px;
+}
