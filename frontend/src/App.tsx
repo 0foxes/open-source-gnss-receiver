@@ -172,7 +172,9 @@ function App() {
             </button>
           </div>
 
-          <div className="main-visualization">
+          <div
+            className={`main-visualization ${view === "sky" ? "sky-visualization" : ""}`}
+          >
             {view === "earth" ? (
               <EarthGlobe satellites={gps.satellites} />
             ) : (
