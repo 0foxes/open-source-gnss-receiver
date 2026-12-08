@@ -1,25 +1,16 @@
 
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { Billboard, OrbitControls, Stars } from "@react-three/drei";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import type { Satellite } from "./types";
 
-type Satellite = {
-    id: number;
+type OrbitSatellite = Satellite & {
     inclination: number;
     phase: number;
     speed: number;
-    tracked: boolean;
 };
-
-const satellites: Satellite[] = [
-    { id: 3, inclination: 25, phase: 0, speed: 0.12, tracked: true },
-    { id: 8, inclination: 55, phase: 1.2, speed: 0.1, tracked: true },
-    { id: 11, inclination: 80, phase: 2.4, speed: 0.11, tracked: true },
-    { id: 17, inclination: 35, phase: 3.6, speed: 0.09, tracked: false },
-    { id: 22, inclination: 65, phase: 4.8, speed: 0.13, tracked: true },
-    { id: 27, inclination: 45, phase: 5.5, speed: 0.105, tracked: true },
-];
 
 function Earth() {
     const texture = useLoader(THREE.TextureLoader, "/earth-texture.jpg");
@@ -60,8 +51,8 @@ function OrbitingSatellite({
     onSelect,
     highlighted,
 }: {
-    satellite: Satellite;
-    onSelect: (satellite: Satellite) => void;
+    satellite: OrbitSatellite;
+    onSelect: (satellite: OrbitSatellite) => void;
     highlighted: boolean;
 }) {
     const ref = useRef<THREE.Group>(null);
@@ -196,7 +187,7 @@ function OrbitPath({ inclination }: { inclination: number }) {
 
 
 function KeyboardGlobeControls() {
-    const controls = useRef<any>(null);
+    const controls = useRef<OrbitControlsImpl>(null);
 
     useEffect(() => {
         function handleKeyDown(event: KeyboardEvent) {
@@ -260,9 +251,22 @@ function KeyboardGlobeControls() {
 }
 
 
-export default function EarthGlobe() {
-    const [selected, setSelected] = useState<Satellite | null>(null);
+export default function EarthGlobe({ satellites }: { satellites: Satellite[] }) {
+    const orbitSatellites = useMemo(
+        () => satellites.map((satellite, index) => ({
+            ...satellite,
+            inclination: 25 + ((satellite.id * 7 + index * 13) % 56),
+            phase: (satellite.id * 0.37 + index * 0.9) % (Math.PI * 2),
+            speed: 0.09 + (satellite.id % 5) * 0.008,
+        })),
+        [satellites],
+    );
+    const [selectedId, setSelectedId] = useState<number | null>(null);
     const [highlightedIndex, setHighlightedIndex] = useState(0);
+    const selected = orbitSatellites.find((satellite) => satellite.id === selectedId);
+    const currentHighlightedIndex = orbitSatellites.length
+        ? highlightedIndex % orbitSatellites.length
+        : 0;
 
     useEffect(() => {
         function handleKeyDown(event: KeyboardEvent) {
@@ -271,27 +275,23 @@ export default function EarthGlobe() {
             }
 
             if (event.key.toLowerCase() === "n") {
-            event.preventDefault();
-
-            setHighlightedIndex((current) => {
-                const next = (current + 1) % satellites.length;
-
-                setSelected((previous) =>
-                previous ? satellites[next] : null
-                );
-
-                return next;
-            });
+                if (!orbitSatellites.length) return;
+                event.preventDefault();
+                const next = (currentHighlightedIndex + 1) % orbitSatellites.length;
+                setHighlightedIndex(next);
+                if (selectedId !== null) {
+                    setSelectedId(orbitSatellites[next].id);
+                }
             }
 
             if (event.key === "Enter") {
                 event.preventDefault();
-                setSelected(satellites[highlightedIndex]);
+                setSelectedId(orbitSatellites[currentHighlightedIndex]?.id ?? null);
             }
 
             if (event.key === "Escape") {
                 event.preventDefault();
-                setSelected(null);
+                setSelectedId(null);
             }
         }
 
@@ -300,13 +300,13 @@ export default function EarthGlobe() {
         return () => {
             window.removeEventListener("keydown", handleKeyDown);
         };
-    }, [highlightedIndex]);
+    }, [currentHighlightedIndex, orbitSatellites, selectedId]);
 
-    const selectSatellite = (satellite: Satellite) => {
+    const selectSatellite = (satellite: OrbitSatellite) => {
         setHighlightedIndex(
-            satellites.findIndex((sat) => sat.id === satellite.id)
+            orbitSatellites.findIndex((sat) => sat.id === satellite.id)
         );
-        setSelected(satellite);
+        setSelectedId(satellite.id);
     };
 
     return (
@@ -334,13 +334,13 @@ export default function EarthGlobe() {
                         <Earth />
                     </Suspense>
 
-                    {satellites.map((sat) => (
+                    {orbitSatellites.map((sat) => (
                         <group key={sat.id}>
                             <OrbitPath inclination={sat.inclination} />
                             <OrbitingSatellite
                                 satellite={sat}
                                 onSelect={selectSatellite}
-                                highlighted={sat.id === satellites[highlightedIndex].id}
+                                highlighted={orbitSatellites[currentHighlightedIndex]?.id === sat.id}
                             />
                         </group>
                     ))}
@@ -351,18 +351,18 @@ export default function EarthGlobe() {
                 {selected && (
                     <div className="globe-satellite-popup">
                         <strong>
-                            SATELLITE G{selected.id.toString().padStart(2, "0")}
+                            Satellite G{selected.id.toString().padStart(2, "0")}
                         </strong>
                         <span>
-                            {selected.tracked ? "● TRACKED" : "○ NOT TRACKED"}
+                            {selected.tracked ? "Tracked" : "Not tracked"}
                         </span>
-                        <button onClick={() => setSelected(null)}>×</button>
+                        <button onClick={() => setSelectedId(null)}>×</button>
                     </div>
                 )}
             </div>
 
             <p className="globe-hint">
-            DRAG / ARROWS: ROTATE · N: NEXT SAT · ENTER: SELECT · ESC: BACK
+            Orbit simulation. Drag or use arrow keys to rotate. N selects the next satellite.
             </p>
         </div>
     );
